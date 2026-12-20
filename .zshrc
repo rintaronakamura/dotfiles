@@ -3,12 +3,8 @@ alias ll='ls -laG'
 alias c='clear'
 alias d='docker'
 alias dc='docker compose'
-alias e='emacs --daemon'
-alias ec='emacsclient --create-frame'
-alias kill-e="emacsclient -e '(kill-emacs)'"
 
 # Export path
-export PATH="$HOME/.emacs.d/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 
 # Shortcut key
