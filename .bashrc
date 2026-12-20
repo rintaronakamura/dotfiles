@@ -122,3 +122,4 @@ alias dc='docker compose'
 
 # Linux From Scrach
 export LFS=/mnt/lfs
+eval "$(direnv hook bash)"
