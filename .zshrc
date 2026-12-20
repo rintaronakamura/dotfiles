@@ -8,6 +8,16 @@ alias dc='docker compose'
 export PATH="$HOME/.local/bin:$PATH"
 
 # Shortcut key
+claude-account() {
+  if [[ "$CLAUDE_CONFIG_DIR" == *"private"* ]]; then
+    echo "👤 個人アカウント"
+  elif [[ "$CLAUDE_CONFIG_DIR" == *"work"* ]]; then
+    echo "🏢 会社アカウント"
+  else
+    echo "⚠️ 不明（direnv未設定のディレクトリ）"
+  fi
+}
+
 bindkey '^]' fzf-src
 function fzf-src() {
   local src=$(ghq list --full-path | fzf --query "$LBUGGER")
@@ -20,19 +30,29 @@ function fzf-src() {
 zle -N fzf-src
 
 # Set up the prompt
-
 ## PROMPT変数内での変数展開を有効にする
 setopt prompt_subst
 ## 同じコマンドを連続して実行しても履歴としては1回しか出てこないようにする
 setopt histignorealldups
 
-PROMPT='%c `current-branch-name`%# '
+# Claude アカウント表示用関数
+function claude-account-icon() {
+  if [[ "$CLAUDE_CONFIG_DIR" == *"private"* ]]; then
+    echo "👤"
+  elif [[ "$CLAUDE_CONFIG_DIR" == *"work"* ]]; then
+    echo "🏢"
+  else
+    echo "⚠️"
+  fi
+}
+
 function current-branch-name() {
   if [ ! -e  ".git" ]; then return; fi
-
   local branchname=$(git rev-parse --abbrev-ref HEAD 2> /dev/null)
-  echo "%F{magenta}($branchname)%f "
+  echo "%F{magenta}($branchname)%f"
 }
+
+PROMPT='%c `current-branch-name` | `claude-account-icon` %# '
 
 # Use emacs keybindings even if our EDITOR is set to vi
 bindkey -e
