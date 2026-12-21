@@ -7,4 +7,4 @@ fi
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOMEBREW_PREFIX/opt/coreutils/libexec/gnubin:$PATH"
 
-eval "$(rbenv init -)"
+if command -v rbenv >/dev/null; then eval "$(rbenv init -)"; fi
