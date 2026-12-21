@@ -20,7 +20,7 @@ claude-account() {
 
 bindkey '^]' fzf-src
 function fzf-src() {
-  local src=$(ghq list --full-path | fzf --query "$LBUGGER")
+  local src=$(ghq list --full-path | fzf --query "$LBUFFER")
   if [ -n "$src" ]; then
     BUFFER="cd $src"
     zle accept-line
