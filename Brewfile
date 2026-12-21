@@ -18,8 +18,6 @@ brew "git-secrets"
 brew "jq"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node"
-# Ruby version manager
-brew "rbenv"
 # Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
 # Terminal-based AI coding assistant
